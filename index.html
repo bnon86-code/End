@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بيان إنهاء المنهج</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root {
+  --teal: #006B6B;
+  --teal-dark: #004848;
+  --teal-light: #e0f4f4;
+  --gold: #C9A24A;
+  --border: #cdd8e0;
+  --bg: #eef3f7;
+  --white: #fff;
+  --dark: #1c2635;
+  --mid: #5a6a7a;
+  --green: #1a7a4a;
+  --red: #c0392b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Tajawal', sans-serif; background: var(--bg); color: var(--dark); min-height: 100vh; }
+
+.hdr {
+  background: linear-gradient(120deg, var(--teal-dark), var(--teal));
+  padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 3px 16px rgba(0,0,0,.22);
+}
+.hdr-brand { display: flex; align-items: center; gap: 12px; }
+.hdr-logo {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--gold); display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 900; color: var(--dark);
+}
+.hdr-text h1 { font-size: 15px; font-weight: 800; color: #fff; }
+.hdr-text p  { font-size: 11px; color: rgba(255,255,255,.75); margin-top: 1px; }
+.hdr-badge {
+  background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+  border-radius: 20px; padding: 5px 14px; color: #fff; font-size: 12px; font-weight: 700;
+}
+
+.page { max-width: 740px; margin: 28px auto; padding: 0 16px 60px; }
+
+.card {
+  background: var(--white); border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(0,0,0,.07); overflow: hidden; margin-bottom: 16px;
+}
+.card-hdr {
+  background: linear-gradient(120deg, var(--teal-dark), var(--teal));
+  padding: 16px 24px; color: #fff;
+  display: flex; align-items: center; gap: 12px;
+}
+.card-hdr h2 { font-size: 15px; font-weight: 800; }
+.card-hdr p  { font-size: 11px; opacity: .8; margin-top: 2px; }
+.card-body { padding: 26px; }
+
+.slabel {
+  font-size: 12px; font-weight: 800; color: var(--teal);
+  padding: 7px 12px; background: var(--teal-light);
+  border-right: 3px solid var(--teal); border-radius: 0 8px 8px 0;
+  margin: 22px 0 14px; display: flex; align-items: center; gap: 6px;
+}
+.slabel:first-child { margin-top: 0; }
+
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+.fg { display: flex; flex-direction: column; gap: 5px; }
+.fg label { font-size: 12px; font-weight: 700; color: var(--dark); }
+.fg label em { color: var(--red); font-style: normal; }
+
+input, select {
+  border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 10px 13px; font-family: 'Tajawal', sans-serif;
+  font-size: 13px; color: var(--dark); background: #f8fbfc;
+  direction: rtl; width: 100%; transition: border .2s, box-shadow .2s;
+}
+input:focus, select:focus {
+  outline: none; border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(0,107,107,.1); background: #fff;
+}
+input[readonly] { background: #f0f4f8; color: #666; cursor: not-allowed; }
+
+.stud-row {
+  display: grid; grid-template-columns: 28px 1fr; gap: 8px;
+  align-items: center; margin-bottom: 9px;
+}
+.stud-num {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--teal-light); color: var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; flex-shrink: 0;
+}
+
+/* ── SIGNATURE PAD ── */
+.sig-wrap {
+  border: 2px dashed var(--border);
+  border-radius: 10px; overflow: hidden;
+  background: #fafcfd;
+  transition: border-color .2s;
+  position: relative;
+}
+.sig-wrap:hover { border-color: var(--teal); }
+.sig-wrap.signed { border-color: var(--green); border-style: solid; background: #f6fdf9; }
+
+.sig-header {
+  padding: 8px 12px;
+  background: #f0f7f7;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sig-header-lbl { font-size: 12px; font-weight: 700; color: var(--teal); display: flex; align-items: center; gap: 5px; }
+.sig-clear {
+  background: none; border: 1px solid #fca5a5; border-radius: 6px;
+  color: var(--red); font-size: 11px; font-weight: 700; padding: 3px 10px;
+  cursor: pointer; font-family: 'Tajawal', sans-serif; transition: all .2s;
+}
+.sig-clear:hover { background: var(--red); color: #fff; }
+
+canvas.sig-canvas {
+  display: block; width: 100%; height: 110px;
+  cursor: crosshair; touch-action: none;
+}
+
+.sig-placeholder {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 12px; color: #aab; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.sig-placeholder span { font-size: 24px; }
+
+.sig-status {
+  font-size: 11px; padding: 4px 12px;
+  background: #f0f4f8; border-top: 1px solid var(--border);
+  color: var(--mid); text-align: center;
+}
+.sig-status.ok { background: var(--teal-light); color: var(--green); font-weight: 700; }
+
+/* التوقيعات جنب بجنب */
+.sig-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px; }
+
+.divider { height: 1px; background: var(--border); margin: 22px 0; }
+
+.actions {
+  display: flex; justify-content: flex-end; gap: 12px;
+  padding-top: 20px; margin-top: 20px; border-top: 1px solid var(--border);
+}
+.btn {
+  border: none; border-radius: 9px;
+  font-family: 'Tajawal', sans-serif; font-size: 13px; font-weight: 700;
+  padding: 11px 26px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px; transition: all .2s;
+}
+.btn-gold { background: var(--gold); color: var(--dark); }
+.btn-gold:hover { background: #b8902e; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(180,130,0,.3); }
+.btn-ghost { background: #fff; border: 1.5px solid var(--border); color: var(--mid); }
+.btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+.toast {
+  position: fixed; top: 18px; left: 50%;
+  transform: translateX(-50%) translateY(-120px);
+  background: var(--green); color: #fff;
+  padding: 12px 26px; border-radius: 12px; font-size: 14px; font-weight: 700;
+  box-shadow: 0 8px 28px rgba(0,0,0,.2);
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  z-index: 9999; display: flex; align-items: center; gap: 8px;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 560px) {
+  .g2, .g3, .sig-dual { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-brand">
+    <div class="hdr-logo">📚</div>
+    <div class="hdr-text">
+      <h1>بيان إنهاء المنهج الدراسي</h1>
+      <p>المتوسطة الأولى بالخبر — وكيلة الشؤون التعليمية: أ. بنان مريح عسيري</p>
+    </div>
+  </div>
+  <div class="hdr-badge">الفصل الثاني — ١٤٤٦ / ١٤٤٧ هـ</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="page">
+<div class="card">
+  <div class="card-hdr">
+    <div style="font-size:26px;opacity:.7">📋</div>
+    <div>
+      <h2>نموذج بيان الإنهاء</h2>
+      <p>عبّئي البيانات والتوقيعات ثم صدّري PDF</p>
+    </div>
+  </div>
+  <div class="card-body">
+
+    <!-- ① المعلومات العامة -->
+    <div class="slabel">① المعلومات العامة</div>
+    <div class="g3">
+      <div class="fg">
+        <label>المادة الدراسية <em>*</em></label>
+        <input type="text" id="subject" placeholder="مثال: الرياضيات">
+      </div>
+      <div class="fg">
+        <label>الصف الدراسي <em>*</em></label>
+        <select id="grade">
+          <option value="">— اختاري —</option>
+          <option>الأول المتوسط</option>
+          <option>الثاني المتوسط</option>
+          <option>الثالث المتوسط</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>الفصل الدراسي</label>
+        <input type="text" value="الفصل الدراسي الثاني" readonly>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ② بيانات المعلمة -->
+    <div class="slabel">② بيانات المعلمة</div>
+    <div class="g2">
+      <div class="fg">
+        <label>اسم المعلمة <em>*</em></label>
+        <input type="text" id="t1_name" placeholder="الاسم الكامل">
+      </div>
+      <div class="fg">
+        <label>الفصول التي تدرّسها</label>
+        <input type="text" id="t1_classes" placeholder="مثال: ١أ، ١ب، ١ج">
+      </div>
+      <div class="fg">
+        <label>آخر درس تم إنهاؤه <em>*</em></label>
+        <input type="text" id="t1_last_lesson" placeholder="اسم الدرس الأخير">
+      </div>
+      <div class="fg">
+        <label>تاريخ إنهاء الدرس <em>*</em></label>
+        <input type="date" id="t1_date">
+      </div>
+    </div>
+
+    <!-- الطالبات -->
+    <div style="margin-top:16px;">
+      <div style="font-size:12px;font-weight:700;color:var(--mid);margin-bottom:10px;">
+        📖 الطالبات اللاتي تمت المطابقة من كتبهن
+      </div>
+      <div class="stud-row"><div class="stud-num">١</div><input type="text" id="s1" placeholder="اسم الطالبة الأولى"></div>
+      <div class="stud-row"><div class="stud-num">٢</div><input type="text" id="s2" placeholder="اسم الطالبة الثانية"></div>
+      <div class="stud-row"><div class="stud-num">٣</div><input type="text" id="s3" placeholder="اسم الطالبة الثالثة"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ③ المعلمة المطابِقة -->
+    <div class="slabel">③ المعلمة المطابِقة</div>
+    <div class="fg" style="max-width:340px;">
+      <label>اسم المعلمة المطابِقة <em>*</em></label>
+      <input type="text" id="t2_name" placeholder="الاسم الكامل">
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ④ التوقيعات الإلكترونية -->
+    <div class="slabel">④ التوقيعات الإلكترونية</div>
+    <div class="sig-dual">
+
+      <!-- توقيع المعلمة -->
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--dark);margin-bottom:7px;">✍️ توقيع المعلمة</div>
+        <div class="sig-wrap" id="wrap1">
+          <div class="sig-header">
+            <div class="sig-header-lbl">🖊️ ارسمي توقيعك هنا</div>
+            <button class="sig-clear" onclick="clearSig('c1','wrap1','stat1')">مسح</button>
+          </div>
+          <div style="position:relative;">
+            <canvas id="c1" class="sig-canvas" width="600" height="150"></canvas>
+            <div class="sig-placeholder" id="ph1">
+              <span>✍️</span>
+              <div>اضغطي أو مرّري إصبعك هنا للتوقيع</div>
+            </div>
+          </div>
+          <div class="sig-status" id="stat1">في انتظار التوقيع...</div>
+        </div>
+      </div>
+
+      <!-- توقيع المعلمة المطابِقة -->
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--dark);margin-bottom:7px;">✍️ توقيع المعلمة المطابِقة</div>
+        <div class="sig-wrap" id="wrap2">
+          <div class="sig-header">
+            <div class="sig-header-lbl">🖊️ ارسمي توقيعك هنا</div>
+            <button class="sig-clear" onclick="clearSig('c2','wrap2','stat2')">مسح</button>
+          </div>
+          <div style="position:relative;">
+            <canvas id="c2" class="sig-canvas" width="600" height="150"></canvas>
+            <div class="sig-placeholder" id="ph2">
+              <span>✍️</span>
+              <div>اضغطي أو مرّري إصبعك هنا للتوقيع</div>
+            </div>
+          </div>
+          <div class="sig-status" id="stat2">في انتظار التوقيع...</div>
+        </div>
+      </div>
+
+    </div><!-- /sig-dual -->
+
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="clearAll()">🗑️ مسح الكل</button>
+      <button class="btn btn-gold" onclick="exportPDF()">📄 تصدير PDF</button>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+/* ═══════════════════════════════
+   SIGNATURE PADS
+═══════════════════════════════ */
+const pads = {};
+
+function initPad(canvasId, wrpId, statId, phId) {
+  const canvas = document.getElementById(canvasId);
+  const ctx    = canvas.getContext('2d');
+  const wrap   = document.getElementById(wrpId);
+  const stat   = document.getElementById(statId);
+  const ph     = document.getElementById(phId);
+
+  // scale canvas to actual display size
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width  = rect.width  * window.devicePixelRatio;
+    canvas.height = rect.height * window.devicePixelRatio;
+    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    ctx.strokeStyle = '#1c2635';
+    ctx.lineWidth   = 2.2;
+    ctx.lineCap     = 'round';
+    ctx.lineJoin    = 'round';
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  let drawing = false, hasSig = false;
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const src  = e.touches ? e.touches[0] : e;
+    return { x: src.clientX - rect.left, y: src.clientY - rect.top };
+  }
+
+  function start(e) {
+    e.preventDefault();
+    drawing = true;
+    const p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  }
+
+  function move(e) {
+    e.preventDefault();
+    if (!drawing) return;
+    const p = getPos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    if (!hasSig) {
+      hasSig = true;
+      ph.style.display = 'none';
+      wrap.classList.add('signed');
+      stat.textContent = '✅ تم التوقيع';
+      stat.classList.add('ok');
+    }
+  }
+
+  function end(e) { e.preventDefault(); drawing = false; ctx.beginPath(); }
+
+  canvas.addEventListener('mousedown',  start, { passive: false });
+  canvas.addEventListener('mousemove',  move,  { passive: false });
+  canvas.addEventListener('mouseup',    end,   { passive: false });
+  canvas.addEventListener('mouseleave', end,   { passive: false });
+  canvas.addEventListener('touchstart', start, { passive: false });
+  canvas.addEventListener('touchmove',  move,  { passive: false });
+  canvas.addEventListener('touchend',   end,   { passive: false });
+
+  pads[canvasId] = {
+    canvas, ctx, wrap, stat, ph,
+    clear() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      hasSig = false;
+      ph.style.display = '';
+      wrap.classList.remove('signed');
+      stat.textContent = 'في انتظار التوقيع...';
+      stat.classList.remove('ok');
+    },
+    isEmpty() { return !hasSig; },
+    toDataURL() { return canvas.toDataURL('image/png'); }
+  };
+}
+
+function clearSig(cid, wid, sid) {
+  pads[cid]?.clear();
+}
+
+window.addEventListener('load', () => {
+  initPad('c1', 'wrap1', 'stat1', 'ph1');
+  initPad('c2', 'wrap2', 'stat2', 'ph2');
+});
+
+/* ═══════════════════════════════
+   UTILS
+═══════════════════════════════ */
+function v(id)    { return (document.getElementById(id)?.value || '').trim(); }
+function sv(id,x) { const el = document.getElementById(id); if(el) el.value = x||''; }
+
+function fmtDate(d) {
+  if (!d) return '—';
+  try { const [y,m,day] = d.split('-'); return `${day}/${m}/${y}`; } catch { return d; }
+}
+
+function showToast(msg, ok=true) {
+  const t = document.getElementById('toast');
+  t.style.background = ok ? '#1a7a4a' : '#c0392b';
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function clearAll() {
+  ['subject','grade','t1_name','t1_classes','t1_last_lesson','t1_date','s1','s2','s3','t2_name']
+    .forEach(id => sv(id,''));
+  pads['c1']?.clear();
+  pads['c2']?.clear();
+}
+
+/* ═══════════════════════════════
+   PDF EXPORT
+═══════════════════════════════ */
+function exportPDF() {
+  const sub = v('subject'), gr = v('grade');
+  const n1  = v('t1_name'), c1 = v('t1_classes');
+  const les = v('t1_last_lesson'), dt = v('t1_date');
+  const s1  = v('s1'), s2 = v('s2'), s3 = v('s3');
+  const n2  = v('t2_name');
+
+  if (!sub || !gr)  { showToast('⚠️ يرجى تعبئة المادة والصف', false); return; }
+  if (!n1 || !les)  { showToast('⚠️ يرجى تعبئة اسم المعلمة وآخر درس', false); return; }
+  if (!n2)          { showToast('⚠️ يرجى تعبئة اسم المعلمة المطابِقة', false); return; }
+  if (pads['c1']?.isEmpty()) { showToast('⚠️ يرجى توقيع المعلمة أولاً', false); return; }
+  if (pads['c2']?.isEmpty()) { showToast('⚠️ يرجى توقيع المعلمة المطابِقة', false); return; }
+
+  const sig1 = pads['c1'].toDataURL();
+  const sig2 = pads['c2'].toDataURL();
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const W = 210, H = 297, M = 16;
+
+  /* ── HEADER ── */
+  doc.setFillColor(0, 72, 72);
+  doc.rect(0, 0, W, 36, 'F');
+  doc.setFillColor(201, 162, 74);
+  doc.rect(0, 36, W, 2.5, 'F');
+
+  doc.setFillColor(201, 162, 74);
+  doc.circle(W - M - 9, 18, 9, 'F');
+  doc.setTextColor(28,38,53); doc.setFontSize(7.5);
+  doc.text('وزارة\nالتعليم', W - M - 9, 16, { align:'center' });
+
+  doc.setTextColor(255,255,255);
+  doc.setFontSize(17);
+  doc.text('بيان إنهاء المنهج الدراسي', W/2 - 6, 14, { align:'center' });
+  doc.setFontSize(10);
+  doc.text('المتوسطة الأولى بالخبر — إدارة تعليم الشرقية', W/2 - 6, 23, { align:'center' });
+  doc.setFontSize(9);
+  doc.text(`مادة: ${sub}   |   ${gr}   |   الفصل الدراسي الثاني   |   ١٤٤٦ / ١٤٤٧هـ`, W/2 - 6, 31, { align:'center' });
+
+  let y = 48;
+  const hw = (W - M*2 - 5) / 2;
+
+  function secHdr(title) {
+    doc.setFillColor(0, 107, 107);
+    doc.roundedRect(M, y, W - M*2, 8, 1.5, 1.5, 'F');
+    doc.setTextColor(255,255,255); doc.setFontSize(10);
+    doc.text(title, W - M - 3, y + 5.5, { align:'right' });
+    y += 13;
+  }
+
+  function infoBox(label, value, x, w) {
+    doc.setFillColor(248,251,252); doc.setDrawColor(208,220,228);
+    doc.roundedRect(x, y - 4, w, 9, 1.2, 1.2, 'FD');
+    doc.setTextColor(130,140,150); doc.setFontSize(8);
+    doc.text(label + ' :', x + w - 3, y + 0.8, { align:'right' });
+    doc.setTextColor(28,38,53); doc.setFontSize(10); doc.setFont('helvetica','bold');
+    doc.text(value || '—', x + w/2, y + 0.8, { align:'center' });
+    doc.setFont('helvetica','normal');
+  }
+
+  /* ══ بيانات المعلمة ══ */
+  secHdr('① بيانات المعلمة');
+
+  infoBox('الاسم الكامل', n1, M, hw);
+  infoBox('الفصول', c1||'—', M+hw+5, hw);
+  y += 12;
+  infoBox('آخر درس تم إنهاؤه', les, M, hw);
+  infoBox('تاريخ الإنهاء', fmtDate(dt), M+hw+5, hw);
+  y += 14;
+
+  /* الطالبات */
+  doc.setTextColor(0,107,107); doc.setFontSize(9.5);
+  doc.text('الطالبات اللاتي تمت المطابقة من كتبهن :', W-M, y, { align:'right' });
+  y += 9;
+
+  const students=[s1,s2,s3], nums=['١','٢','٣'];
+  const pw = (W - M*2 - 10) / 3;
+
+  students.forEach((name,i) => {
+    const x = M + (2-i)*(pw+5);
+    doc.setFillColor(224,244,244); doc.setDrawColor(0,107,107); doc.setLineWidth(0.3);
+    doc.roundedRect(x, y, pw, 9, 2, 2, 'FD');
+    doc.setFillColor(0,107,107);
+    doc.circle(x+pw-5.5, y+4.5, 3.5, 'F');
+    doc.setTextColor(255,255,255); doc.setFontSize(8);
+    doc.text(nums[i], x+pw-5.5, y+5.2, { align:'center' });
+    doc.setTextColor(28,38,53); doc.setFontSize(9.5);
+    doc.text(name||'—', x+pw-12, y+5.2, { align:'right' });
+  });
+  y += 15;
+
+  /* gold divider */
+  doc.setDrawColor(201,162,74); doc.setLineWidth(0.8);
+  doc.line(M, y, W-M, y);
+  y += 10;
+
+  /* ══ المعلمة المطابِقة ══ */
+  secHdr('② المعلمة المطابِقة');
+
+  doc.setFillColor(232,245,245); doc.setDrawColor(136,204,204); doc.setLineWidth(0.4);
+  doc.roundedRect(M, y-4, W-M*2, 10, 2, 2, 'FD');
+  doc.setTextColor(44,122,110); doc.setFontSize(9);
+  doc.text('الاسم :', W-M-3, y+1.5, { align:'right' });
+  doc.setTextColor(28,38,53); doc.setFontSize(12); doc.setFont('helvetica','bold');
+  doc.text(n2, W/2, y+1.5, { align:'center' });
+  doc.setFont('helvetica','normal');
+  y += 16;
+
+  /* ══ التوقيعات ══ */
+  y = Math.max(y + 8, H - 72);
+  doc.setDrawColor(0,107,107); doc.setLineWidth(0.5);
+  doc.line(M, y, W-M, y);
+  y += 8;
+
+  const sigW = 58, sigH = 26;
+
+  // المعلمة — يمين
+  const x1 = W - M - sigW;
+  doc.setTextColor(28,38,53); doc.setFontSize(9);
+  doc.text('توقيع المعلمة', x1 + sigW/2, y, { align:'center' });
+  doc.setDrawColor(0,107,107); doc.setFillColor(240,250,250);
+  doc.roundedRect(x1, y+3, sigW, sigH, 2, 2, 'FD');
+  doc.addImage(sig1, 'PNG', x1+2, y+4, sigW-4, sigH-2);
+  doc.setTextColor(130,140,150); doc.setFontSize(7.5);
+  doc.text(n1, x1+sigW/2, y+sigH+6, { align:'center' });
+
+  // وكيلة — وسط
+  const xm = W/2 - sigW/2;
+  doc.setTextColor(28,38,53); doc.setFontSize(9);
+  doc.text('وكيلة الشؤون التعليمية', xm + sigW/2, y, { align:'center' });
+  doc.setDrawColor(200,210,220); doc.setFillColor(252,252,252);
+  doc.roundedRect(xm, y+3, sigW, sigH, 2, 2, 'FD');
+  doc.setTextColor(130,140,150); doc.setFontSize(7.5);
+  doc.text('أ. بنان مريح عسيري', xm+sigW/2, y+sigH/2+5, { align:'center' });
+  doc.text('أ. بنان مريح عسيري', xm+sigW/2, y+sigH+6, { align:'center' });
+
+  // المطابِقة — يسار
+  const x2 = M;
+  doc.setTextColor(28,38,53); doc.setFontSize(9);
+  doc.text('توقيع المعلمة المطابِقة', x2 + sigW/2, y, { align:'center' });
+  doc.setDrawColor(44,122,110); doc.setFillColor(240,250,248);
+  doc.roundedRect(x2, y+3, sigW, sigH, 2, 2, 'FD');
+  doc.addImage(sig2, 'PNG', x2+2, y+4, sigW-4, sigH-2);
+  doc.setTextColor(130,140,150); doc.setFontSize(7.5);
+  doc.text(n2, x2+sigW/2, y+sigH+6, { align:'center' });
+
+  /* FOOTER */
+  doc.setFillColor(0, 72, 72);
+  doc.rect(0, H-9, W, 9, 'F');
+  doc.setTextColor(255,255,255); doc.setFontSize(7.5);
+  doc.text(
+    `تاريخ الطباعة: ${new Date().toLocaleDateString('ar-SA')}   |   المتوسطة الأولى بالخبر`,
+    W/2, H-3.5, { align:'center' }
+  );
+
+  doc.save(`بيان_إنهاء_منهج_${sub}_${n1.split(' ')[0]}.pdf`);
+  showToast('✅ تم تصدير PDF بنجاح!');
+}
+</script>
+</body>
+</html>
